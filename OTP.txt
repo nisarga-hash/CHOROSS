@@ -1,0 +1,66 @@
+You are working on a FastAPI backend that needs to implement OTP email verification using Gmail SMTP.
+
+IMPORTANT SECURITY RULES:
+
+* NEVER hardcode email credentials in code
+* NEVER print or return OTP to frontend
+* NEVER log sensitive data (email password or OTP)
+* ALWAYS use environment variables for secrets
+
+TASK:
+Implement a secure OTP system with the following features:
+
+1. Email sending using Gmail SMTP
+
+   * Use environment variables:
+     EMAIL
+     APP_PASSWORD
+   * Use smtplib with SMTP_SSL (smtp.gmail.com, port 465)
+
+2. OTP generation
+
+   * Generate a 6-digit numeric OTP
+   * Store OTP in memory (dictionary) or database
+   * Store with expiry time (5 minutes)
+
+3. API Endpoints:
+
+   * POST /send-otp
+     Input: email
+     Behavior:
+
+     * generate OTP
+     * store OTP with expiry
+     * send OTP via email
+     * return only success message
+
+   * POST /verify-otp
+     Input: email, otp
+     Behavior:
+
+     * validate OTP
+     * check expiry
+     * delete OTP after success
+     * return verified/invalid/expired
+
+4. Security:
+
+   * Add basic rate limiting (prevent spam)
+   * Do not allow repeated OTP requests within short time (e.g., 30s)
+   * Handle invalid inputs properly
+
+5. Code quality:
+
+   * Keep functions modular
+   * Use clean error handling
+   * Avoid duplication
+
+6. Testing:
+
+   * Ensure OTP is received via email
+   * Ensure wrong OTP fails
+   * Ensure expired OTP fails
+   * Ensure correct OTP succeeds
+
+OUTPUT:
+Provide complete FastAPI code for this implementation.
